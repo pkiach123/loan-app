@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Loan Management Application{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="jumbotron bg-light p-5 rounded">
+            <h1 class="display-4">Welcome to loan management System</h1>
+            <p class="lead">Fast, Secure, and Easy Loan Applications</p>
+            <hr class="my-4">
+            <p>Apply for a loan in just a few minutes. We offer competitive rates and flexible terms.</p>
+            {% if not current_user.is_authenticated %}
+                <a class="btn btn-primary btn-lg" href="{{ url_for('register') }}" role="button">Get Started</a>
+            {% else %}
+                <a class="btn btn-success btn-lg" href="{{ url_for('loan_form') }}" role="button">Apply for Loan</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <h5 class="card-title">💰 Low Interest Rates</h5>
+                <p class="card-text">Competitive rates starting from 5% per annum.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <h5 class="card-title">⚡ Quick Approval</h5>
+                <p class="card-text">Get approval within 24 hours of application.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <h5 class="card-title">🔒 Secure & Safe</h5>
+                <p class="card-text">Your data is encrypted and fully protected.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
