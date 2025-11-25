@@ -1,256 +1,404 @@
-/* Global reset */
+/* App.css - Premium Loan Application Design */
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: 'Poppins', sans-serif;
 }
 
-/* Layout wrapper */
-.app-container {
-  display: flex;
-  height: 100vh;
-  background-color: #f5f7fa;
-}
-
-/* Sidebar */
-.sidebar {
-  width: 250px;
-  background-color: #1e1f2b;
-  color: white;
-  display: flex;
-  flex-direction: column;
-  padding: 20px;
-}
-
-.sidebar h2 {
-  font-size: 24px;
-  margin-bottom: 30px;
-  text-align: center;
-}
-
-.sidebar a {
-  text-decoration: none;
-  color: white;
-  padding: 12px 15px;
-  border-radius: 8px;
-  margin-bottom: 8px;
-  transition: background 0.3s;
-}
-
-.sidebar a:hover {
-  background-color: #35364a;
-}
-
-/* Top header */
-.header {
-  height: 60px;
-  background-color: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 20px;
-  border-bottom: 1px solid #ddd;
-}
-
-/* Main content area */
-.main-content {
-  flex: 1;
-  padding: 20px;
-  overflow-y: auto;
-}
-
-/* Dashboard cards */
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 20px;
-}
-
-.card {
-  background: white;
-  padding: 20px;
-  border-radius: 12px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-}
-
-.card h3 {
-  font-size: 18px;
-  color: #333;
-}
-
-.card p {
-  font-size: 24px;
-  font-weight: bold;
-  color: #4caf50;
-}
-
-/* Loans table */
-.table-container {
-  margin-top: 30px;
-  background: white;
-  padding: 20px;
-  border-radius: 10px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-th, td {
-  padding: 12px;
-  text-align: left;
-  border-bottom: 1px solid #ddd;
-}
-
-th {
-  background-color: #f3f4f6;
-  font-weight: 600;
-}
-
-tr:hover {
-  background-color: #f1f1f1;
-}
-
-button {
-  padding: 8px 12px;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-button.approve {
-  background-color: #4caf50;
-  color: white;
-}
-
-button.reject {
-  background-color: #f44336;
-  color: white;
-}
-/* Login Page Styles */
-.login-container {
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  background: #ffffff;
+  min-height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh;
-  background-color: #f5f7fa;
+  padding: 40px 20px;
 }
 
-.login-card {
-  background: white;
-  padding: 30px;
-  width: 350px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-  border-radius: 10px;
-  text-align: center;
+#root {
+  width: 100%;
+  max-width: 1100px;
 }
 
-.login-card h2 {
+/* Main Container */
+.app-container {
+  display: flex;
+  gap: 30px;
+  perspective: 1500px;
+}
+
+/* Left Panel - Dark Card */
+.info-panel {
+  flex: 1;
+  background: linear-gradient(145deg, rgba(30, 42, 74, 0.95), rgba(26, 31, 58, 0.95));
+  backdrop-filter: blur(20px);
+  border-radius: 24px;
+  padding: 50px 35px;
+  box-shadow: 
+    0 20px 60px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transform: translateZ(30px) rotateY(-3deg);
+  transition: transform 0.3s ease;
+}
+
+.info-panel:hover {
+  transform: translateZ(40px) rotateY(-2deg);
+}
+
+/* Logo Icon */
+.logo-icon {
+  font-size: 42px;
   margin-bottom: 20px;
-  color: #1e1f2b;
+  display: inline-block;
+  filter: drop-shadow(0 4px 8px rgba(99, 102, 241, 0.3));
 }
 
-.input-group {
-  text-align: left;
-  margin-bottom: 15px;
+/* Heading */
+.info-panel h1 {
+  font-size: 38px;
+  font-weight: 700;
+  color: #8b7bff;
+  margin-bottom: 16px;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
 }
 
-.input-group label {
-  display: block;
-  margin-bottom: 5px;
-  font-weight: 500;
+/* Description */
+.info-panel > p {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 15px;
+  line-height: 1.7;
+  margin-bottom: 35px;
 }
 
-.input-group input {
-  width: 100%;
-  padding: 10px;
-  border: 1px solid #ddd;
-  border-radius: 6px;
+/* Features List */
+.features-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
-.login-btn {
-  width: 100%;
-  padding: 10px;
-  background-color: #1e90ff;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 16px;
+/* Feature Card */
+.feature-card {
+  background: rgba(139, 123, 255, 0.08);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(139, 123, 255, 0.15);
+  border-radius: 16px;
+  padding: 22px 20px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
 }
 
-.login-btn:hover {
-  background-color: #1877cc;
+.feature-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background: linear-gradient(180deg, #8b7bff, #6c5ce7);
+  opacity: 0;
+  transition: opacity 0.3s ease;
 }
-/* Loan Form Page */
+
+.feature-card:hover {
+  background: rgba(139, 123, 255, 0.12);
+  border-color: rgba(139, 123, 255, 0.25);
+  transform: translateX(8px);
+}
+
+.feature-card:hover::before {
+  opacity: 1;
+}
+
+/* Feature Icon */
+.feature-icon {
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, #6c5ce7, #8b7bff);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+  font-size: 22px;
+  box-shadow: 0 8px 16px rgba(108, 92, 231, 0.3);
+}
+
+/* Feature Text */
+.feature-card h3 {
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  letter-spacing: -0.2px;
+}
+
+.feature-card p {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Right Panel - Form Container */
 .form-container {
-  max-width: 500px;
-  background: white;
-  padding: 30px;
-  margin: 40px auto;
-  border-radius: 10px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  flex: 1.1;
+  background: #ffffff;
+  padding: 50px 45px;
+  border-radius: 24px;
+  box-shadow: 
+    0 25px 70px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  transform: translateZ(50px) rotateY(3deg);
+  transition: transform 0.3s ease;
+}
+
+.form-container:hover {
+  transform: translateZ(60px) rotateY(2deg);
+}
+
+/* Form Header */
+.form-header {
+  text-align: center;
+  margin-bottom: 35px;
 }
 
 .form-container h2 {
-  text-align: center;
-  margin-bottom: 20px;
-  color: #1e1f2b;
+  font-size: 32px;
+  font-weight: 700;
+  color: #6c5ce7;
+  margin-bottom: 8px;
+  letter-spacing: -0.5px;
 }
 
-.loan-form .form-group {
-  margin-bottom: 15px;
+.form-subtitle {
+  color: #6b7280;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Status Message */
+.status-message {
+  padding: 16px 20px;
+  border-radius: 12px;
+  margin-bottom: 28px;
+  font-weight: 600;
+  font-size: 14px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.status-message.success {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: white;
+  box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25);
+}
+
+.status-message.error {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: white;
+  box-shadow: 0 8px 20px rgba(239, 68, 68, 0.25);
+}
+
+/* Form Grid - Single Column Layout */
+.loan-form {
   display: flex;
   flex-direction: column;
+  gap: 20px;
 }
 
-.loan-form label {
+/* Form Group */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.form-group.full-width {
+  width: 100%;
+}
+
+/* Label */
+.form-group label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #4b5563;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.label-icon {
+  font-size: 14px;
+}
+
+/* Input Fields */
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 10px;
+  font-size: 14px;
+  font-family: inherit;
   font-weight: 500;
-  margin-bottom: 6px;
+  color: #1f2937;
+  background: #f9fafb;
+  transition: all 0.2s ease;
 }
 
-.loan-form input,
-.loan-form select {
-  padding: 10px;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  font-size: 16px;
-}
-
-.loan-form input:focus,
-.loan-form select:focus {
-  border-color: #1e90ff;
+.form-group input:focus,
+.form-group select:focus {
   outline: none;
+  border-color: #6c5ce7;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.1);
 }
 
+.form-group input:hover,
+.form-group select:hover {
+  border-color: #d1d5db;
+}
+
+.form-group input::placeholder {
+  color: #9ca3af;
+  font-weight: 400;
+}
+
+/* Select Dropdown */
+.form-group select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  padding-right: 40px;
+}
+
+/* Disabled Input */
+.disabled-input {
+  background: linear-gradient(135deg, #f3f4f6, #e5e7eb) !important;
+  cursor: not-allowed;
+  color: #6b7280 !important;
+  font-weight: 700 !important;
+  border-color: #e5e7eb !important;
+}
+
+/* Submit Button */
 .submit-btn {
   width: 100%;
-  padding: 12px;
-  background-color: #1e90ff;
+  padding: 16px 28px;
+  background: #1e90ff;
   color: white;
   border: none;
-  border-radius: 6px;
-  font-size: 16px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
   cursor: pointer;
-  margin-top: 10px;
+  margin-top: 12px;
+  box-shadow: 0 10px 25px rgba(30, 144, 255, 0.35);
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 .submit-btn:hover {
-  background-color: #1877cc;
-}
-.disabled-input {
-  background-color: #f3f3f3;
-  color: #555;
-  cursor: not-allowed;
+  background: #1877cc;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(30, 144, 255, 0.45);
 }
 
-/* Make form labels and inputs aligned */
-.form-group input[type="tel"],
-.form-group input[type="text"],
-.form-group input[type="number"],
-.form-group select {
-  font-size: 16px;
+.submit-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 8px 20px rgba(30, 144, 255, 0.35);
+}
+
+.submit-btn:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  transform: none;
+}
+
+.btn-icon {
+  font-size: 18px;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .app-container {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .info-panel,
+  .form-container {
+    transform: translateZ(20px);
+  }
+
+  .info-panel:hover,
+  .form-container:hover {
+    transform: translateZ(30px);
+  }
+
+  .loan-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    padding: 20px 15px;
+  }
+
+  .info-panel {
+    padding: 40px 28px;
+  }
+
+  .form-container {
+    padding: 40px 30px;
+  }
+
+  .form-container h2 {
+    font-size: 28px;
+  }
+
+  .info-panel h1 {
+    font-size: 32px;
+  }
+
+  .loan-form {
+    gap: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .info-panel {
+    padding: 30px 20px;
+  }
+
+  .form-container {
+    padding: 30px 20px;
+  }
+
+  .form-container h2 {
+    font-size: 24px;
+  }
+
+  .info-panel h1 {
+    font-size: 28px;
+  }
 }

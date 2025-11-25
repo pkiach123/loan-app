@@ -1,44 +1,69 @@
-from flask import Blueprint, request, jsonify
+from flask import Blueprint, jsonify, request
 from flask_jwt_extended import create_access_token, jwt_required, get_jwt_identity
-from werkzeug.security import generate_password_hash, check_password_hash
-from models import User, Loan
-from app import db
+from datetime import timedelta
+from models import db, User, Loan
 
 api_bp = Blueprint('api', __name__)
 
-@api_bp.route('/register', methods=['POST'])
-def register():
-    data = request.json
-    if User.query.filter_by(email=data['email']).first():
-        return jsonify({'msg': 'Email already registered'}), 409
-    user = User(name=data['name'], email=data['email'],
-                password_hash=generate_password_hash(data['password']))
-    db.session.add(user)
-    db.session.commit()
-    return jsonify({'msg': 'Registration successful'}), 201
+@api_bp.route('/', methods=['GET'])
+def home():
+    return jsonify({
+        "message": "Loan App API",
+        "status": "running"
+    }), 200
 
-@api_bp.route('/login', methods=['POST'])
-def login():
-    data = request.json
-    user = User.query.filter_by(email=data['email']).first()
-    if user and check_password_hash(user.password_hash, data['password']):
-        access_token = create_access_token(identity=user.id)
-        return jsonify({'access_token': access_token, 'user': {'name': user.name, 'email': user.email}}), 200
-    return jsonify({'msg': 'Invalid credentials'}), 401
+@api_bp.route('/health', methods=['GET'])
+def health():
+    return jsonify({"status": "healthy"}), 200
 
-@api_bp.route('/loans', methods=['POST'])
-@jwt_required()
+@api_bp.route('/loans/apply', methods=['POST'])
 def apply_loan():
-    user_id = get_jwt_identity()
-    data = request.json
-    loan = Loan(amount=data['amount'], user_id=user_id)
-    db.session.add(loan)
-    db.session.commit()
-    return jsonify({'msg': 'Loan application submitted'}), 201
+    try:
+        data = request.get_json()
+        print("Received loan application:", data)  # Debug log
+        
+        # Create new loan (without user authentication for now)
+        loan = Loan(
+            user_id=1,  # Default user for now
+            amount=float(data.get('amount')),
+            purpose=data.get('loan_type', 'personal')
+        )
+        
+        db.session.add(loan)
+        db.session.commit()
+        
+        # Calculate monthly payment
+        principal = float(data.get('amount'))
+        interest_rate = float(data.get('interest_rate', 5)) / 100 / 12
+        months = int(data.get('duration_months'))
+        
+        monthly_payment = (principal * interest_rate * (1 + interest_rate) ** months) / \
+                         ((1 + interest_rate) ** months - 1)
+        
+        return jsonify({
+            "message": "Loan application submitted successfully",
+            "loan_id": loan.id,
+            "amount": loan.amount,
+            "status": loan.status,
+            "monthly_payment": round(monthly_payment, 2)
+        }), 201
+        
+    except Exception as e:
+        print("Error:", str(e))  # Debug log
+        return jsonify({"error": str(e)}), 500
 
 @api_bp.route('/loans', methods=['GET'])
-@jwt_required()
 def get_loans():
-    user_id = get_jwt_identity()
-    loans = Loan.query.filter_by(user_id=user_id).all()
-    return jsonify([{'id': l.id, 'amount': l.amount, 'status': l.status} for l in loans]), 200
+    try:
+        loans = Loan.query.all()
+        return jsonify({
+            "loans": [{
+                "id": loan.id,
+                "amount": loan.amount,
+                "purpose": loan.purpose,
+                "status": loan.status,
+                "applied_at": loan.applied_at.isoformat() if loan.applied_at else None
+            } for loan in loans]
+        }), 200
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
